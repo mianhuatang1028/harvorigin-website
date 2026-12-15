@@ -2911,8 +2911,9 @@ body {
 }
 
 .portal-label {
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
 }
 
 .category-nav-inner::-webkit-scrollbar {
