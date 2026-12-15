@@ -350,8 +350,20 @@
     if (viewName === "home") {
       triggerHeroReveal();
     }
+    ensureAutoPlayVideos();
     window.dispatchEvent(new Event("resize"));
   }
+
+  function ensureAutoPlayVideos() {
+    document.querySelectorAll(".page-view.active video.auto-play-video").forEach((v) => {
+      v.muted = true;
+      const p = v.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    });
+  }
+
+  window.addEventListener("touchstart", ensureAutoPlayVideos, { once: true, passive: true });
+  window.addEventListener("click", ensureAutoPlayVideos, { once: true, passive: true });
 
   window.addEventListener("hashchange", renderRoute);
 
