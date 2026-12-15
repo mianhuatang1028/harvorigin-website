@@ -2965,3 +2965,70 @@ body {
     gap: 16px;
   }
 }
+
+
+/* === V6: Slightly larger Set A in Portal 1 + live water ripple canvas + refined smaller VI brand typography === */
+.hero-bare-title {
+  font-size: clamp(11px, 1.25vw, 16.5px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.hero-bare-sub {
+  font-size: clamp(12px, 1.28vw, 16px);
+  font-weight: 500;
+}
+
+.portal-brand-line {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+
+.portal-media-water {
+  position: relative;
+}
+
+.portal-wide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 76% 74%;
+  transform: scale(1.22);
+  animation: portalWaterBreath 9s ease-in-out infinite alternate;
+}
+
+@keyframes portalWaterBreath {
+  0% { transform: scale(1.21) translate(0, 0); }
+  50% { transform: scale(1.24) translate(-0.6%, -0.3%); }
+  100% { transform: scale(1.22) translate(0.4%, 0.2%); }
+}
+
+.portal-card:hover .portal-wide-img {
+  transform: scale(1.26);
+}
+
+.portal-water-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+
+/* Hero Official VI Logo directly above product name (transparent white via multiply blend) */
+.hero-vi-logo {
+  display: block;
+  width: clamp(165px, 21vw, 270px);
+  height: auto;
+  margin: 0 0 6px -6px;
+  mix-blend-mode: multiply;
+  filter: contrast(1.06);
+}

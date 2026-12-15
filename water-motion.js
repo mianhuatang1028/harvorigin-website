@@ -220,3 +220,96 @@
 
   requestAnimationFrame(frame);
 })();
+
+
+/* Portal 1 gentle shimmering water ripples (ocean horizon + concentric rings) */
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const canvas = document.getElementById("portalWaterCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let w = 0, h = 0, t = 0;
+
+  const glints = Array.from({ length: 28 }, () => ({
+    x: Math.random(),
+    y: 0.32 + Math.random() * 0.64,
+    r: 1.1 + Math.random() * 2.4,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.032 + Math.random() * 0.038,
+    driftX: 0.00035 + Math.random() * 0.0004
+  }));
+
+  const ripples = [
+    { x: 0.34, y: 0.72, radius: 4, maxRadius: 72, speed: 0.42 },
+    { x: 0.18, y: 0.58, radius: 28, maxRadius: 68, speed: 0.36 },
+    { x: 0.48, y: 0.84, radius: 52, maxRadius: 78, speed: 0.40 }
+  ];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.parentElement.getBoundingClientRect();
+    w = rect.width;
+    h = rect.height;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  function loop() {
+    t += 0.025;
+    if (w > 0 && h > 0) {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.bottom >= -60 && rect.top <= window.innerHeight + 60) {
+        ctx.clearRect(0, 0, w, h);
+
+        // Gentle breeze wave crests over the water half (below horizon y=0.30)
+        for (let i = 0; i < 6; i++) {
+          const baseY = (0.36 + i * 0.105) * h;
+          ctx.beginPath();
+          for (let x = 0; x <= w + 16; x += 16) {
+            const y = baseY + Math.sin(x * 0.022 + t * 1.6 + i * 1.3) * 1.8;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(0.16 + 0.07 * Math.sin(t + i)).toFixed(3)})`;
+          ctx.lineWidth = 1.0;
+          ctx.stroke();
+        }
+
+        // Expanding concentric ripples
+        ripples.forEach((rp) => {
+          rp.radius += rp.speed;
+          if (rp.radius >= rp.maxRadius) rp.radius = 4;
+          const p = rp.radius / rp.maxRadius;
+          const a = Math.sin(p * Math.PI) * 0.42;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${a.toFixed(3)})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.ellipse(rp.x * w, rp.y * h, rp.radius, rp.radius * 0.28, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+
+        // Sunlit sparkles
+        glints.forEach((g) => {
+          g.phase += g.speed;
+          g.x += g.driftX;
+          if (g.x > 1.04) g.x = -0.04;
+          const v = Math.pow((Math.sin(g.phase) + 1) * 0.5, 2.2);
+          if (v > 0.12) {
+            const grad = ctx.createRadialGradient(g.x * w, g.y * h, 0, g.x * w, g.y * h, g.r * 3.2);
+            grad.addColorStop(0, `rgba(255, 255, 255, ${(v * 0.85).toFixed(3)})`);
+            grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.ellipse(g.x * w, g.y * h, g.r * 3.2, g.r * 1.0, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();

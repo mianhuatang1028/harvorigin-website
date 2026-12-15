@@ -62,7 +62,7 @@
       if (val !== null) {
         if (el.tagName === "OPTION") {
           el.textContent = val;
-        } else if (val.includes("<br") || val.includes("ARCo+")) {
+        } else if (val.includes("<br") || val.includes("<span") || val.includes("ARCo+")) {
           el.innerHTML = formatArcoHtml(val);
         } else {
           el.textContent = val;

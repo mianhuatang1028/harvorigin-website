@@ -769,7 +769,7 @@ window.HARVORIGIN_I18N = {
         desc: "ARCo+ Complete Collagen"
       },
       portals: {
-        p1Title: "HARVARD APPARATUS REGENERATIVE TECHNOLOGY<br />ARCo+ Complete Collagen",
+        p1Title: "<span class='portal-brand-line'>HARVARD APPARATUS REGENERATIVE TECHNOLOGY</span>ARCo+ Complete Collagen",
         p2Title: "ARCo+ Technology",
         p3Title: "Business Cooperation"
       },
@@ -821,7 +821,7 @@ window.HARVORIGIN_I18N = {
         desc: "ARCo+ コンプリートコラーゲンケア"
       },
       portals: {
-        p1Title: "HARVARD APPARATUS REGENERATIVE TECHNOLOGY<br />ARCo+ コンプリートコラーゲンケア",
+        p1Title: "<span class='portal-brand-line'>HARVARD APPARATUS REGENERATIVE TECHNOLOGY</span>ARCo+ コンプリートコラーゲンケア",
         p2Title: "ARCo+ テクノロジー",
         p3Title: "ビジネス提携"
       },
@@ -875,7 +875,7 @@ window.HARVORIGIN_I18N = {
         desc: "ARCo+ 全套胶原护肤系列"
       },
       portals: {
-        p1Title: "HARVARD APPARATUS REGENERATIVE TECHNOLOGY<br />ARCo+ 全套胶原护肤系列",
+        p1Title: "<span class='portal-brand-line'>HARVARD APPARATUS REGENERATIVE TECHNOLOGY</span>ARCo+ 全套胶原护肤系列",
         p2Title: "活的胶原核心技术",
         p3Title: "商业合作"
       },
