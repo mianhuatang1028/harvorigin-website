@@ -2883,10 +2883,21 @@ body {
 }
 
 
-/* === V5: Always-Visible Flat Category Nav Above Hero, Uniform 16:9 Portal Ratio, True 3-Column Desktop Grid === */
+/* === V5: Always-Visible Sticky Flat Category Nav Above Hero, Uniform 16:9 Portal Ratio, True 3-Column Desktop Grid === */
+@media (min-width: 981px) {
+  .main-nav {
+    display: none;
+  }
+}
+
+.header-inner {
+  height: 62px;
+}
+
 .category-nav-bar {
-  background: rgba(248, 252, 255, 0.94);
-  border-bottom: 1px solid var(--sky-border);
+  background: rgba(232, 245, 253, 0.96);
+  border-top: 1px solid rgba(154, 198, 228, 0.38);
+  width: 100%;
 }
 
 .category-nav-inner {
@@ -2894,9 +2905,14 @@ body {
   align-items: center;
   justify-content: center;
   gap: 28px;
-  padding: 11px 0;
+  padding: 10px 0;
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+.portal-label {
+  font-size: 14px;
+  line-height: 1.4;
 }
 
 .category-nav-inner::-webkit-scrollbar {

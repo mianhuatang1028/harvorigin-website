@@ -765,11 +765,11 @@ window.HARVORIGIN_I18N = {
         arco: "ARCo+ Technology"
       },
       hero: {
-        title: "ARCo+ Complete Collagen Care",
-        desc: "Medical-Aesthetic-Grade Skincare"
+        title: "Harvard APPARATUS Regenerative Technology",
+        desc: "ARCo+ Complete Collagen"
       },
       portals: {
-        p1Title: "ARCo+ Complete Collagen Care",
+        p1Title: "Harvard APPARATUS Regenerative Technology<br />ARCo+ Complete Collagen",
         p2Title: "ARCo+ Technology",
         p3Title: "Business Cooperation"
       },
