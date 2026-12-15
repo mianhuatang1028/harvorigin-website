@@ -3023,12 +3023,48 @@ body {
 }
 
 
-/* Hero Official VI Logo directly above product name (transparent white via multiply blend) */
+/* Hero Official VI Logo tightly stacked directly above product name */
+.hero-bare-caption {
+  left: clamp(14px, 4vw, 54px);
+  bottom: clamp(10px, 2.8vw, 34px);
+}
+
 .hero-vi-logo {
   display: block;
-  width: clamp(165px, 21vw, 270px);
+  width: clamp(132px, 19vw, 244px);
   height: auto;
-  margin: 0 0 6px -6px;
+  margin: 0 0 4px 0;
   mix-blend-mode: multiply;
   filter: contrast(1.06);
+}
+
+/* Portal 1 bottom-left official VI logo */
+.portal-vi-logo {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: clamp(104px, 34%, 146px);
+  height: auto !important;
+  object-fit: contain !important;
+  z-index: 2;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transform: none !important;
+}
+
+/* Product & Set tile top-left official VI logo (smaller than Hero) */
+.tile-media {
+  position: relative;
+}
+
+.tile-vi-logo {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  width: clamp(92px, 24%, 134px) !important;
+  height: auto !important;
+  object-fit: contain !important;
+  z-index: 2;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
