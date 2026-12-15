@@ -3025,25 +3025,25 @@ body {
 
 /* Hero Official VI Logo tightly stacked directly above product name */
 .hero-bare-caption {
-  left: clamp(14px, 4vw, 54px);
-  bottom: clamp(10px, 2.8vw, 34px);
+  left: clamp(10px, 3.5vw, 48px);
+  bottom: clamp(8px, 2.2vw, 30px);
 }
 
 .hero-vi-logo {
   display: block;
-  width: clamp(132px, 19vw, 244px);
+  width: clamp(92px, 16.5vw, 220px);
   height: auto;
-  margin: 0 0 4px 0;
+  margin: 0 0 3px 0;
   mix-blend-mode: multiply;
   filter: contrast(1.06);
 }
 
-/* Portal 1 bottom-left official VI logo */
+/* Portal 1 bottom-left official VI logo (compact, zero overlap) */
 .portal-media .portal-vi-logo {
   position: absolute;
-  left: 12px;
-  bottom: 12px;
-  width: clamp(100px, 32%, 138px) !important;
+  left: 10px;
+  bottom: 10px;
+  width: clamp(78px, 25%, 118px) !important;
   height: auto !important;
   object-fit: contain !important;
   z-index: 2;
@@ -3052,19 +3052,46 @@ body {
   transform: none !important;
 }
 
-/* Product & Set tile top-left official VI logo (smaller than Hero) */
+/* Product & Set tile top-left official VI logo (smaller, never touching products) */
 .tile-media {
   position: relative;
 }
 
-.tile-vi-logo {
+.tile-media-setb {
+  padding-top: 30px;
+  background: linear-gradient(90deg, #e3eff8 0%, #d3e5f2 55%, #c4dceb 100%);
+}
+
+.tile-media-setb img:not(.tile-vi-logo) {
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.tile-media .tile-vi-logo {
   position: absolute;
-  top: 12px;
-  left: 14px;
-  width: clamp(92px, 24%, 134px) !important;
+  top: 9px;
+  left: 12px;
+  width: clamp(82px, 21%, 116px) !important;
   height: auto !important;
   object-fit: contain !important;
   z-index: 2;
   mix-blend-mode: multiply;
   pointer-events: none;
+}
+
+/* Prevent mobile language buttons from wrapping vertically */
+.lang-btn,
+.region-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    gap: 8px;
+  }
+  .lang-btn {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
 }
