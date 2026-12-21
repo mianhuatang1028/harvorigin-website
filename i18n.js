@@ -969,3 +969,369 @@ window.HARVORIGIN_I18N = {
     normalizeArco(window.HARVORIGIN_I18N[lang]);
   });
 })();
+
+
+/* === V7: Products Redesign — Core 4 + LED Care (SKU 5-6) + PhotoCare Coming Soon (SKU 7) + Detail Pages === */
+(function () {
+  const V7 = {
+    en: {
+      products: {
+        title: "ARCo+ Collagen Care",
+        intro: "Four essentials for daily moisture, targeted eye care and overnight hydration. Explore our LED Care post-light editions and upcoming PhotoCare co-creation series.",
+        core: "Care Series",
+        coreSub: "Daily 4-SKU Foundation",
+        led: "LED Care",
+        ledSub: "Professional Edition · Post-LED",
+        photocare: "PhotoCare",
+        photocareSub: "After-Sun Co-Creation",
+        sets: "Two ways to pair your essentials",
+        setsLink: "View sets",
+        comingSoon: "Coming Soon",
+        professionalEdition: "Professional Edition · No Device Included",
+        setA: "Set A · Daily Hydration Duo",
+        setADesc: "Start with a daily dose of essence and finish with the barrier cream.",
+        setB: "Set B · Eye & Overnight Set",
+        setBDesc: "Pair targeted eye care with a separate overnight moisture step.",
+        ledName: "ARCo+ LED Care",
+        ledTitle: "After the lights go off",
+        ledIntro: "When your session ends, remove the device. Choose LED Care 01 for a measured dose of facial essence or LED Care 02 for neck moisture. Use either or both.",
+        photoName: "ARCo+ PhotoCare",
+        photoTitle: "Shape our next after-sun serum",
+        photoIntro: "Developed for post-outdoor hydration comfort. PhotoCare After-Sun Collagen Serum (30 mL) is currently in concept and community co-creation—register your interest to follow progress.",
+        photoConceptNote: "Concept Preview · Coming Soon. Not yet available for purchase; imagery represents concept development.",
+        photoCta: "Join Co-Creation / Inquire",
+        details: "View details",
+        inquiry: "Product inquiry",
+        partner: "Partner with us",
+        q1: "Is a device included?",
+        a1: "No. LED Care includes skincare only. No device purchase is required.",
+        q2: "Do I need both steps?",
+        a2: "No. The essence is for your face and the cream is for your neck. If you already use our original Daily Dose, you can keep it for the facial step.",
+        q3: "Does 28 days mean 28 LED sessions?",
+        a3: "No. The box contains 28 daily doses of essence. Follow the schedule for your device.",
+        backToProducts: "← Back to Products",
+        usageLabel: "How to Use",
+        packagingLabel: "Packaging",
+        editionNoteLabel: "Edition & Compatibility Note",
+        galleryLabel: "Visual Gallery"
+      },
+      skus: {
+        sku1: {
+          name: "28-Day ARCo+ Active Regenerative Collagen Daily Dose",
+          role: "Core · Daily Essence",
+          tagline: "One fresh dose for each day.",
+          desc: "A box of 28 individually sealed portions takes the guesswork out of measuring your daily collagen essence.",
+          howTo: "Open one portion and smooth onto clean skin before cream. Use the opened portion promptly.",
+          packaging: "Red single-dose ampoules in a silver carton.",
+          spec: "1.5 mL × 28  |  42 mL",
+          compareNote: "Core daily edition. Shares the same 1.5 mL daily collagen essence dose as LED Care 01 (SKU 05)."
+        },
+        sku2: {
+          name: "ARCo+ Regenerative Barrier Cream",
+          role: "Core · Daily Moisturizer",
+          tagline: "A moisturizing finish for your routine.",
+          desc: "This daily cream helps skin feel comfortable when it feels dry or tight. Use it on its own or layer it over essence.",
+          howTo: "Smooth a small amount over the face as your moisturizing step.",
+          packaging: "Frosted jar with a metallic red lid and silver carton.",
+          spec: "50 mL",
+          compareNote: "Daily facial barrier cream. Distinct from LED Care 02 Neck Cream (SKU 06), which is formulated specifically for the neck."
+        },
+        sku3: {
+          name: "ARCo+ Active Collagen Eye Concentrate",
+          role: "Core · Eye Care",
+          tagline: "A precise step for the eye contour.",
+          desc: "A dedicated concentrate for the delicate skin around the eyes. The narrow tip helps place a small amount where you want it.",
+          howTo: "Gently tap around the eye contour. Avoid direct contact with eyes. For external use only.",
+          packaging: "Red precision applicator for topical use.",
+          spec: "5 mL",
+          compareNote: "Targeted topical concentrate designed exclusively for the delicate eye contour."
+        },
+        sku4: {
+          name: "ARCo+ Active Collagen Overnight Mask",
+          role: "Core · Overnight Care",
+          tagline: "A single portion for your evening routine.",
+          desc: "Individual cups keep each portion sealed until your evening skincare routine.",
+          howTo: "Follow the pack directions for where to apply and how long to leave it on.",
+          packaging: "Fourteen individually sealed cups.",
+          spec: "5 g × 14  |  70 g",
+          compareNote: "Single-use sealed evening care portions for hygienic overnight hydration."
+        },
+        sku5: {
+          name: "ARCo+ LED Care 28-Day Collagen Daily Dose",
+          role: "LED Care 01 · Facial Essence",
+          tagline: "Your daily essence, after your LED session.",
+          desc: "The same 1.5 mL dose as our original Daily Dose, in a carton marked 01. Choose it when you want a measured hydration step after light care.",
+          howTo: "After removing your device, apply one dose to clean skin. Follow with cream if desired. On other days, use as your usual essence.",
+          packaging: "Red ampoules and silver carton marked LED Care 01. No device included.",
+          spec: "1.5 mL × 28  |  42 mL",
+          compareNote: "Professional Edition · Step 01. Shares the same 1.5 mL essence dose as Core SKU 01; marked LED Care 01 for post-LED routines. Skincare only—no LED device included."
+        },
+        sku6: {
+          name: "ARCo+ LED Care Neck Cream",
+          role: "LED Care 02 · Neck Moisturizer",
+          tagline: "A moisturizing step for your neck.",
+          desc: "Give your neck its own place in your routine. Look for the red 02 on the jar and carton to distinguish it from the daily face cream.",
+          howTo: "After your LED session, gently smooth a small amount over your neck. For external use only.",
+          packaging: "50 mL frosted jar with a red lid and a silver carton marked LED Care 02. No device included.",
+          spec: "50 mL",
+          compareNote: "Professional Edition · Step 02 · Post-LED Neck Moisturizer. Independent neck care product (references the 50 mL jar format only; distinct from Core SKU 02 face cream). No device included."
+        },
+        sku7: {
+          name: "ARCo+ PhotoCare After-Sun Collagen Serum",
+          role: "PhotoCare · Coming Soon",
+          tagline: "Calm, weightless hydration after a day outdoors.",
+          desc: "A concept after-sun hydrating collagen serum currently in co-creation. Designed to explore comfortable spreadability, light finish, and layering after outdoor exposure.",
+          howTo: "Concept in development. Final usage guidance will be published upon formula completion and safety evaluation.",
+          packaging: "Concept 30 mL frosted glass dropper bottle with metallic red collar and silver carton.",
+          spec: "30 mL (Concept)",
+          compareNote: "Coming Soon · Co-Creation Preview. Concept imagery shown; not yet open for direct purchase or cart checkout."
+        }
+      }
+    },
+    zh: {
+      products: {
+        title: "ARCo+ 胶原护理",
+        intro: "从日常补水、眼周与夜间护理，到 LED 照后专护与晒后共创新品，按你的护肤场景选择对应系列。",
+        core: "基础护理系列",
+        coreSub: "日常 4 款核心单品",
+        led: "LED 照后护理系列",
+        ledSub: "专业场景版 · 照后护肤",
+        photocare: "PhotoCare 晒后系列",
+        photocareSub: "晒后胶原精华 · 共创筹备",
+        sets: "两种搭配，按需选择",
+        setsLink: "查看套组",
+        comingSoon: "Coming Soon · 即将推出",
+        professionalEdition: "专业场景版 · 不含美容仪",
+        setA: "套组一 · 日常补水双效套组",
+        setADesc: "从一支日抛精华开始，再用屏障修护霜保湿。",
+        setB: "套组二 · 眼周与夜间护理套组",
+        setBDesc: "眼周精华用于局部护理，夜间面膜作为独立的晚间保湿步骤。",
+        ledName: "ARCo+ LED 照后护理",
+        ledTitle: "关灯之后，回到日常护肤",
+        ledIntro: "按设备说明结束照光并取下设备。01 日抛精华用于面部补水，02 颈霜用于颈部保湿。两款可按需单用或搭配。",
+        photoName: "ARCo+ PhotoCare",
+        photoTitle: "邀请你共创下一支晒后保湿精华",
+        photoIntro: "面向海岛出行与户外日照后的轻盈保湿需求，PhotoCare 晒后胶原精华（30 mL）正处于概念研发与用户共创阶段，欢迎联系关注最新进展。",
+        photoConceptNote: "概念预览 · Coming Soon。当前为共创筹备阶段，暂不开放直购与加入购物袋。",
+        photoCta: "关注共创 / 邮件咨询",
+        details: "查看详情",
+        inquiry: "咨询产品",
+        partner: "洽谈合作",
+        q1: "包含美容仪吗？",
+        a1: "仅含护肤品，无需另购设备。",
+        q2: "两款都需要用吗？",
+        a2: "可以只选一款。01 护理面部，02 护理颈部。已有基础款日抛精华，也可以继续用它完成面部补水。",
+        q3: "28 天代表照光 28 次吗？",
+        a3: "盒内有 28 支日抛精华。照光频率请遵照设备说明书。",
+        backToProducts: "← 返回产品系列",
+        usageLabel: "使用方法",
+        packagingLabel: "包装与规格",
+        editionNoteLabel: "版本与区分说明",
+        galleryLabel: "细节与场景图"
+      },
+      skus: {
+        sku1: {
+          name: "28天活力胶原日抛精华",
+          role: "基础护理 · 日常补水",
+          tagline: "每天一支，省去估量。",
+          desc: "每盒 28 支，单支独立密封。把每天的胶原保湿护理分成一次一支的用量，出行时也方便按天携带。",
+          howTo: "洁面后开启一支，轻柔涂开，再按需叠加面霜。开封后及时使用。",
+          packaging: "红色联排日抛，银色外盒。",
+          spec: "1.5 mL × 28  |  42 mL",
+          compareNote: "基础日常版。与 LED Care 01（SKU 05）采用相同 1.5 mL 日抛精华规格。"
+        },
+        sku2: {
+          name: "再生屏障修护霜",
+          role: "基础护理 · 日常保湿",
+          tagline: "用面霜完成每日保湿。",
+          desc: "干燥紧绷时，为肌肤补充滋润。既可单独使用，也可接在精华之后。",
+          howTo: "取适量均匀涂抹于面部，作为保湿步骤。",
+          packaging: "磨砂罐、金属红盖与银色纸盒。",
+          spec: "50 mL",
+          compareNote: "日常面部修护面霜。与 LED Care 02 颈霜（SKU 06）为不同使用部位的独立产品。"
+        },
+        sku3: {
+          name: "活性胶原眼周浓缩精华",
+          role: "基础护理 · 眼周护理",
+          tagline: "小范围涂抹，照顾眼周肌肤。",
+          desc: "细口设计方便控制用量，将保湿精华涂在需要护理的眼周区域。",
+          howTo: "取少量沿眼周轻拍，避免直接接触眼睛。仅供外用。",
+          packaging: "红色精细涂抹器，银色颈圈。",
+          spec: "5 mL",
+          compareNote: "专为娇嫩眼周设计的独立精细涂抹浓缩精华。"
+        },
+        sku4: {
+          name: "活性胶原夜间护理面膜",
+          role: "基础护理 · 夜间护理",
+          tagline: "晚间保湿，一次开启一杯。",
+          desc: "每份独立密封，使用前再打开，便于安排晚间护理。",
+          howTo: "使用部位与留敷时间请遵照包装说明。",
+          packaging: "14 杯独立封装。",
+          spec: "5 g × 14  |  70 g",
+          compareNote: "14 颗独立封装的晚间集中保湿步骤，卫生便携。"
+        },
+        sku5: {
+          name: "LED 照后护理 · 28天胶原日抛精华",
+          role: "LED Care 01 · 面部补水",
+          tagline: "摘下面罩，开启一支日抛。",
+          desc: "与基础款日抛精华相同，每支 1.5 mL。银盒与瓶标上的 01 帮你识别照后日常补水这一步。",
+          howTo: "取下设备后，在清洁的肌肤上涂开一支精华，按需叠加面霜。不照光的日子也可照常使用。",
+          packaging: "沿用原红色日抛瓶，银标与银盒均印 LED Care 01，不含设备。",
+          spec: "1.5 mL × 28  |  42 mL",
+          compareNote: "专业场景版 · 步骤 01。继承基础款日抛（SKU 01）同款 1.5 mL 精华，仅含护肤品、不含 LED 美容仪。"
+        },
+        sku6: {
+          name: "LED 照后护理 · 颈霜",
+          role: "LED Care 02 · 颈部保湿",
+          tagline: "照光结束，别忘了给颈部保湿。",
+          desc: "为颈部单独留一步护理。银盒与罐身都印有红色 02，取下外盒后也能与日常面霜清晰区分。",
+          howTo: "结束照光并取下设备后，取少量颈霜，轻柔涂匀于颈部。仅供外用。",
+          packaging: "50 mL 磨砂罐、红盖，配 LED Care 02 银盒。不含美容仪。",
+          spec: "50 mL",
+          compareNote: "专业场景版 · 步骤 02 · 照后颈部保湿霜。独立颈部护理产品（仅瓶器参考 50 mL 磨砂罐，不继承基础面霜配方或用途），不含设备。"
+        },
+        sku7: {
+          name: "PhotoCare 晒后胶原保湿精华",
+          role: "PhotoCare · Coming Soon",
+          tagline: "户外日照后的轻盈胶原保湿。",
+          desc: "正在共创研发中的晒后胶原保湿精华概念款，聚焦户外活动后更看重的延展度、清爽吸收感与后续叠涂舒适体验。",
+          howTo: "产品处于共创研发阶段，正式使用方法将在完成安全评估与定版后公布。",
+          packaging: "30 mL 磨砂玻璃滴管瓶配红金瓶颈与银色外盒（概念方案）。",
+          spec: "30 mL（概念方案）",
+          compareNote: "Coming Soon · 共创筹备中。页面图片为概念展示，暂未开放购买与购物袋结算。"
+        }
+      }
+    },
+    ja: {
+      products: {
+        title: "ARCo+ コラーゲンケア",
+        intro: "毎日の保湿から目もと・夜のケア、LED照射後ケア、さらに共創中のPhotoCareシリーズまで目的別にお選びいただけます。",
+        core: "基本ケアシリーズ",
+        coreSub: "毎日の基本 4 品",
+        led: "LEDケアシリーズ",
+        ledSub: "プロフェッショナル版 · 照射後ケア",
+        photocare: "PhotoCare シリーズ",
+        photocareSub: "アフターサン共創企画",
+        sets: "目的で選ぶ2つのセット",
+        setsLink: "セットを見る",
+        comingSoon: "Coming Soon",
+        professionalEdition: "プロフェッショナル版 · 機器は付属しません",
+        setA: "セット A · デイリー保湿セット",
+        setADesc: "使い切りの美容液のあとに、クリームでうるおいを守ります。",
+        setB: "セット B · 目もと＆ナイトケアセット",
+        setBDesc: "目もと用美容液と、夜の保湿ケアに使うマスクのセットです。",
+        ledName: "ARCo+ LEDケア",
+        ledTitle: "LEDケアを終えたら",
+        ledIntro: "使用説明書に従って照射を終え、機器を外します。顔の保湿には01の美容液、首もとには02のネッククリームを。必要に応じてお選びください。",
+        photoName: "ARCo+ PhotoCare",
+        photoTitle: "新しいアフターサン美容液を共創中",
+        photoIntro: "屋外で過ごしたあとの心地よい保湿を目指して開発中の PhotoCare アフターサン コラーゲンセラム（30 mL）。現在コンセプト・共創準備中です。",
+        photoConceptNote: "コンセプトプレビュー · Coming Soon。現在は販売前の共創準備段階です。",
+        photoCta: "共創・お問い合わせ",
+        details: "詳しく見る",
+        inquiry: "商品のお問い合わせ",
+        partner: "提携のご相談",
+        q1: "美顔器は付属しますか？",
+        a1: "スキンケア商品のみです。機器を購入する必要はありません。",
+        q2: "2品とも使う必要がありますか？",
+        a2: "単品でも使えます。01は顔用、02は首もと用です。通常版の使い切り美容液をお持ちの方は、顔のお手入れに引き続きお使いいただけます。",
+        q3: "28日間、毎日照射するのですか？",
+        a3: "28回分は美容液の容量です。照射頻度は機器の説明書に従ってください。",
+        backToProducts: "← 製品一覧に戻る",
+        usageLabel: "ご使用方法",
+        packagingLabel: "パッケージ仕様",
+        editionNoteLabel: "エディション・区分について",
+        galleryLabel: "ビジュアルギャラリー"
+      },
+      skus: {
+        sku1: {
+          name: "28日間 使い切りコラーゲン美容液",
+          role: "基本ケア · デイリー美容液",
+          tagline: "毎日、使う分だけを1本に。",
+          desc: "1回分ずつ密封した美容液が28本。旅行にも必要な日数分だけ持ち運べます。",
+          howTo: "洗顔後、1本分を肌になじませます。開封後は速やかにお使いください。",
+          packaging: "赤い使い切り容器とシルバーの外箱。",
+          spec: "1.5 mL × 28  |  42 mL",
+          compareNote: "基本のデイリー版。LEDケア 01（SKU 05）と同じ1回1.5 mL仕様です。"
+        },
+        sku2: {
+          name: "バリアクリーム",
+          role: "基本ケア · 毎日の保湿",
+          tagline: "うるおいを守る仕上げに。",
+          desc: "乾燥やつっぱりが気になるときに。単品でも、美容液のあとにも使えます。",
+          howTo: "適量を顔全体にやさしくなじませます。",
+          packaging: "赤いふたのすりガラス調ジャー。",
+          spec: "50 mL",
+          compareNote: "顔用の毎日使える保湿クリーム。首もと専用のLEDケア 02（SKU 06）とは別製品です。"
+        },
+        sku3: {
+          name: "コラーゲン アイ コンセントレート",
+          role: "基本ケア · 目もとケア",
+          tagline: "目もとに少量ずつ。",
+          desc: "細い先端で量を調整しやすい、目もと用の保湿美容液です。",
+          howTo: "目に入らないよう、目のまわりに少量ずつやさしくなじませます。外用のみ。",
+          packaging: "赤い塗布用容器。",
+          spec: "5 mL",
+          compareNote: "繊細な目もとのために設計された精密アプリケーター美容液です。"
+        },
+        sku4: {
+          name: "コラーゲン ナイトマスク",
+          role: "基本ケア · 夜のケア",
+          tagline: "夜のお手入れに、1回1カップ。",
+          desc: "個別に密封されたカップを、お手入れの直前に開けて使えます。",
+          howTo: "使用部位や使用時間はパッケージの表示に従ってください。",
+          packaging: "個包装のカップ14個。",
+          spec: "5 g × 14  |  70 g",
+          compareNote: "衛生的な1回使い切りタイプの夜間保湿マスクです。"
+        },
+        sku5: {
+          name: "LEDケア 28日間 使い切りコラーゲン美容液",
+          role: "LED Care 01 · 顔用美容液",
+          tagline: "機器を外したあと、1本の美容液を。",
+          desc: "通常版と同じ1本1.5 mLの美容液。シルバーの箱の01が目印です。",
+          howTo: "照射後、機器を外して清潔な肌に1本分をなじませます。照射しない日も使えます。",
+          packaging: "通常版と同じ赤い容器。機器は付属しません。",
+          spec: "1.5 mL × 28  |  42 mL",
+          compareNote: "プロフェッショナル版 · ステップ01。通常版SKU 01と同仕様の美容液です。スキンケア商品のみで美顔器は付属しません。"
+        },
+        sku6: {
+          name: "LEDケア ネッククリーム",
+          role: "LED Care 02 · 首もとの保湿",
+          tagline: "照射後、首もとにもうるおいを。",
+          desc: "首もとの保湿に使うクリームです。容器にも外箱にも赤い02の表示があり、顔用クリームと見分けられます。",
+          howTo: "照射を終えて機器を外したあと、少量を首もとにやさしくなじませます。外用のみ。",
+          packaging: "赤いふたのすりガラス調ジャー（50 mL）とLED Care 02の銀色の外箱。機器は付属しません。",
+          spec: "50 mL",
+          compareNote: "プロフェッショナル版 · ステップ02 · 首もと専用保湿クリーム（50 mL容器のみ共通参照、顔用SKU 02とは独立）。機器は付属しません。"
+        },
+        sku7: {
+          name: "PhotoCare アフターサン コラーゲンセラム",
+          role: "PhotoCare · Coming Soon",
+          tagline: "屋外で過ごしたあとの、軽やかなうるおい。",
+          desc: "日差しを浴びたあとの心地よい保湿感・伸び・重ねやすさを探求する共創開発コンセプト美容液です。",
+          howTo: "開発中のコンセプト製品です。最終的な使用方法は安全性確認・仕様確定後に公開します。",
+          packaging: "30 mL すりガラス調スポイトボトル＋シルバー外箱（コンセプト仕様）。",
+          spec: "30 mL（コンセプト）",
+          compareNote: "Coming Soon · 共創プレビュー。画像はコンセプトであり、現在カート販売は行っていません。"
+        }
+      }
+    }
+  };
+
+  function mergeDeep(target, src) {
+    Object.keys(src).forEach((k) => {
+      if (src[k] && typeof src[k] === "object" && !Array.isArray(src[k])) {
+        target[k] = target[k] || {};
+        mergeDeep(target[k], src[k]);
+      } else {
+        target[k] = src[k];
+      }
+    });
+  }
+
+  Object.keys(V7).forEach((lang) => {
+    if (window.HARVORIGIN_I18N[lang]) {
+      mergeDeep(window.HARVORIGIN_I18N[lang], V7[lang]);
+    }
+  });
+})();

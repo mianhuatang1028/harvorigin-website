@@ -1,10 +1,39 @@
 (function () {
   const SKU_META = {
-    sku1: { img: "assets/sku1.jpg", setKey: "products.setABadge", isSetB: false },
-    sku2: { img: "assets/sku2.jpg", setKey: "products.setABadge", isSetB: false },
-    sku3: { img: "assets/sku3.jpg", setKey: "products.setBBadge", isSetB: true },
-    sku4: { img: "assets/sku4.jpg", setKey: "products.setBBadge", isSetB: true }
+    sku1: { img: "assets/sku1.jpg", series: "core", gallery: ["assets/sku1.jpg"], showVi: true, purchasable: true },
+    sku2: { img: "assets/sku2.jpg", series: "core", gallery: ["assets/sku2.jpg"], showVi: true, purchasable: true },
+    sku3: { img: "assets/sku3.jpg", series: "core", gallery: ["assets/sku3.jpg"], showVi: true, purchasable: true },
+    sku4: { img: "assets/sku4.jpg", series: "core", gallery: ["assets/sku4.jpg"], showVi: true, purchasable: true },
+    sku5: {
+      img: "assets/SKU05-LED.webp?v=2026122101",
+      series: "led",
+      step: "01",
+      edition: "Professional Edition",
+      gallery: [
+        "assets/SKU05-LED.webp?v=2026122101",
+        "assets/led_sku5_open.jpg?v=2026122101",
+        "assets/led_sku5_texture.jpg?v=2026122101",
+        "assets/led_routine.jpg?v=2026122101"
+      ],
+      showVi: false,
+      purchasable: false
+    },
+    sku6: {
+      img: "assets/SKU06-LED.webp?v=2026122101",
+      series: "led",
+      step: "02",
+      edition: "Professional Edition",
+      gallery: [
+        "assets/SKU06-LED.webp?v=2026122101",
+        "assets/led_sku6_open.jpg?v=2026122101",
+        "assets/led_sku6_apply.jpg?v=2026122101",
+        "assets/led_routine.jpg?v=2026122101"
+      ],
+      showVi: false,
+      purchasable: false
+    }
   };
+  let activeDetailSku = null;
 
   let currentLang = localStorage.getItem("harvorigin_lang") || "en";
   if (!window.HARVORIGIN_I18N[currentLang]) currentLang = "en";
@@ -22,15 +51,20 @@
 
   function formatPrice(skuId) {
     const item = window.HARVORIGIN_COMMERCE.config.catalog[skuId];
+    if (!item) return "";
     const reg = window.HARVORIGIN_COMMERCE.config.regions[currentRegion];
     const amount = currentRegion === "CN" ? item.priceCN : item.priceUS;
+    if (amount === undefined || amount === null || amount === "") return "";
     return `${reg.symbol}${amount}`;
   }
 
   function renderPrices() {
     document.querySelectorAll("[data-price-sku]").forEach((el) => {
-      el.textContent = formatPrice(el.getAttribute("data-price-sku"));
+      const p = formatPrice(el.getAttribute("data-price-sku"));
+      el.textContent = p;
+      el.style.display = p ? "" : "none";
     });
+    if (activeDetailSku) renderDetailPage(activeDetailSku);
   }
 
   function applyRegion(region) {
@@ -75,6 +109,7 @@
     });
 
     if (activeModalSku) populateModal(activeModalSku);
+    if (activeDetailSku) renderDetailPage(activeDetailSku);
     renderBag();
   }
 
@@ -310,16 +345,127 @@
     checkoutFeedback.textContent = dict.bag.checkoutSuccess;
   });
 
-  // Tree-Structured Hash Router (#/, #/products, #/arco, #/cooperation, #/cooperation/creators)
+  // Independent Product Detail Page Renderer (#/products/sku1 .. sku6)
+  function renderDetailPage(skuId) {
+    const meta = SKU_META[skuId];
+    const dict = window.HARVORIGIN_I18N[currentLang];
+    const sku = dict && dict.skus && dict.skus[skuId];
+    if (!meta || !sku) return;
+
+    const crumbEl = document.getElementById("detailCrumb");
+    const backEl = document.getElementById("detailBackLink");
+    const mainImg = document.getElementById("detailMainImg");
+    const viLogo = document.getElementById("detailViLogo");
+    const thumbsEl = document.getElementById("detailThumbs");
+    const badgesEl = document.getElementById("detailBadges");
+    const titleEl = document.getElementById("detailTitle");
+    const taglineEl = document.getElementById("detailTagline");
+    const specEl = document.getElementById("detailSpec");
+    const priceEl = document.getElementById("detailPrice");
+    const descEl = document.getElementById("detailDesc");
+    const howToEl = document.getElementById("detailHowTo");
+    const packEl = document.getElementById("detailPackaging");
+    const compareEl = document.getElementById("detailCompare");
+    const compareCard = document.getElementById("detailCompareCard");
+    const addBagBtn = document.getElementById("detailAddBagBtn");
+    const inquireBtn = document.getElementById("detailInquireBtn");
+
+    if (crumbEl) crumbEl.textContent = sku.name;
+    if (backEl) backEl.setAttribute("href", meta.series === "led" ? "#/products/led" : "#/products/core");
+    if (mainImg) {
+      mainImg.src = meta.img;
+      mainImg.alt = sku.name;
+    }
+    if (viLogo) viLogo.style.display = meta.showVi ? "block" : "none";
+
+    if (thumbsEl) {
+      thumbsEl.innerHTML = "";
+      if (meta.gallery && meta.gallery.length > 1) {
+        meta.gallery.forEach((src, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "detail-thumb-btn" + (i === 0 ? " active" : "");
+          btn.innerHTML = `<img src="${src}" alt="${sku.name}" />`;
+          btn.addEventListener("click", () => {
+            if (mainImg) mainImg.src = src;
+            thumbsEl.querySelectorAll(".detail-thumb-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+          thumbsEl.appendChild(btn);
+        });
+        thumbsEl.style.display = "flex";
+      } else {
+        thumbsEl.style.display = "none";
+      }
+    }
+
+    if (badgesEl) {
+      badgesEl.innerHTML = "";
+      if (sku.role) {
+        const s = document.createElement("span");
+        s.className = "detail-badge";
+        s.textContent = sku.role;
+        badgesEl.appendChild(s);
+      }
+      if (meta.edition) {
+        const e = document.createElement("span");
+        e.className = "detail-badge edition";
+        e.textContent = meta.edition;
+        badgesEl.appendChild(e);
+      }
+    }
+
+    if (titleEl) titleEl.innerHTML = formatArcoHtml(sku.name);
+    if (taglineEl) taglineEl.innerHTML = formatArcoHtml(sku.tagline || "");
+    if (specEl) specEl.textContent = sku.spec || "";
+
+    const priceStr = meta.purchasable ? formatPrice(skuId) : "";
+    if (priceEl) {
+      priceEl.textContent = priceStr;
+      priceEl.style.display = priceStr ? "inline-block" : "none";
+    }
+
+    if (descEl) descEl.innerHTML = formatArcoHtml(sku.desc || "");
+    if (howToEl) howToEl.innerHTML = formatArcoHtml(sku.howTo || "");
+    if (packEl) packEl.innerHTML = formatArcoHtml(sku.packaging || "");
+    if (compareEl && compareCard) {
+      if (sku.compareNote) {
+        compareEl.innerHTML = formatArcoHtml(sku.compareNote);
+        compareCard.style.display = "block";
+      } else {
+        compareCard.style.display = "none";
+      }
+    }
+
+    if (addBagBtn) {
+      addBagBtn.style.display = meta.purchasable ? "inline-flex" : "none";
+      addBagBtn.onclick = () => addToBag(skuId);
+    }
+    if (inquireBtn) {
+      inquireBtn.onclick = () => jumpToInquiry();
+    }
+  }
+
+  // Tree-Structured Hash Router
   const ROUTES = {
-    "": "home",
-    "/": "home",
-    "/products": "products",
-    "/products/set-a": "setA",
-    "/products/set-b": "setB",
-    "/arco": "arco",
-    "/cooperation": "cooperation",
-    "/cooperation/creators": "creators"
+    "": { view: "home" },
+    "/": { view: "home" },
+    "/products": { view: "products" },
+    "/products/core": { view: "products", scrollTo: "prodCore" },
+    "/products/led": { view: "products", scrollTo: "prodLed" },
+    "/products/photocare": { view: "products", scrollTo: "prodPhotocare" },
+    "/products/sets": { view: "products", scrollTo: "prodSets" },
+    "/products/set-a": { view: "products", scrollTo: "setACard" },
+    "/products/set-b": { view: "products", scrollTo: "setBCard" },
+    "/products/sku1": { view: "skuDetail", skuId: "sku1" },
+    "/products/sku2": { view: "skuDetail", skuId: "sku2" },
+    "/products/sku3": { view: "skuDetail", skuId: "sku3" },
+    "/products/sku4": { view: "skuDetail", skuId: "sku4" },
+    "/products/sku5": { view: "skuDetail", skuId: "sku5" },
+    "/products/sku6": { view: "skuDetail", skuId: "sku6" },
+    "/arco": { view: "arco" },
+    "/cooperation": { view: "cooperation" },
+    "/cooperation/creators": { view: "creators" }
   };
 
   let heroRevealTimer = null;
@@ -335,18 +481,34 @@
 
   function renderRoute() {
     const rawHash = (window.location.hash || "#/").replace(/^#/, "");
-    const viewName = ROUTES[rawHash] || "home";
+    const route = ROUTES[rawHash] || ROUTES["/"];
+    const viewName = route.view;
 
     document.querySelectorAll(".page-view").forEach((view) => {
       view.classList.toggle("active", view.getAttribute("data-view") === viewName);
     });
 
-    const navTarget = (viewName === "setA" || viewName === "setB") ? "products" : viewName;
+    const navTarget = viewName === "skuDetail" ? "products" : viewName;
     document.querySelectorAll("[data-nav]").forEach((a) => {
       a.classList.toggle("active-route", a.getAttribute("data-nav") === navTarget);
     });
 
-    window.scrollTo({ top: 0, behavior: "instant" });
+    if (viewName === "skuDetail" && route.skuId) {
+      activeDetailSku = route.skuId;
+      renderDetailPage(route.skuId);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else {
+      activeDetailSku = null;
+      if (route.scrollTo) {
+        setTimeout(() => {
+          const el = document.getElementById(route.scrollTo);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }
+
     if (viewName === "home") {
       triggerHeroReveal();
     }

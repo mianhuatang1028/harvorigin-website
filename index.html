@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2026121518" />
+  <link rel="stylesheet" href="styles.css?v=2026122103" />
 </head>
 <body>
   <!-- Real-time SVG Breeze Water Displacement Filter -->
@@ -40,7 +40,7 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Primary Tree Navigation">
         <a href="#/" data-nav="home" data-i18n="nav.home">Home</a>
-        <a href="#/products" data-nav="products" data-i18n="nav.products">ARCo+ Complete Care</a>
+        <a href="#/products" data-nav="products" class="nav-vi-link" aria-label="HARVARD APPARATUS REGENERATIVE TECHNOLOGY Products"><img class="nav-hart-vi" src="assets/hart_logo_vi.png?v=2026122101" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" /></a>
         <a href="#/arco" data-nav="arco" data-i18n="nav.arco">ARCo+ Technology</a>
         <a href="#/cooperation" data-nav="cooperation" data-i18n="nav.cooperation">Business Cooperation</a>
         <a href="#/cooperation/creators" data-nav="creators" data-i18n="creators.crumb">Creator Sample Application</a>
@@ -72,7 +72,7 @@
     <nav class="category-nav-bar" aria-label="Category Navigation">
       <div class="container category-nav-inner">
         <a href="#/" data-nav="home" data-i18n="nav.home">Home</a>
-        <a href="#/products" data-nav="products" data-i18n="nav.products">ARCo+ Complete Care</a>
+        <a href="#/products" data-nav="products" class="nav-vi-link" aria-label="HARVARD APPARATUS REGENERATIVE TECHNOLOGY Products"><img class="nav-hart-vi" src="assets/hart_logo_vi.png?v=2026122101" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" /></a>
         <a href="#/arco" data-nav="arco" data-i18n="nav.arco">ARCo+ Technology</a>
         <a href="#/cooperation" data-nav="cooperation" data-i18n="nav.cooperation">Business Cooperation</a>
         <a href="#/cooperation/creators" data-nav="creators" data-i18n="creators.crumb">Creator Samples</a>
@@ -132,156 +132,335 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- PAGE 1: PRODUCTS & DIRECT STOREFRONT (#/products)                   -->
+    <!-- PAGE 1: PRODUCTS — CARE + LED CARE + PHOTOCARE (COMING SOON)        -->
     <!-- =================================================================== -->
     <div class="page-view" data-view="products">
       <section class="subpage-hero compact">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="#/" data-i18n="nav.home">Home</a><span>/</span>
-            <span class="crumb-current" data-i18n="nav.products">ARC™ Complete Care</span>
+            <span class="crumb-current" data-i18n="products.title">ARCo+ Collagen Care</span>
           </nav>
-          <h1 class="page-title" data-i18n="products.title">ARC™ Complete Collagen Care</h1>
+          <h1 class="page-title" data-i18n="products.title">ARCo+ Collagen Care</h1>
+          <p class="prod-intro-text" data-i18n="products.intro"></p>
+          <div class="prod-anchor-bar">
+            <a href="#/products/core" class="prod-anchor-chip" data-i18n="products.core">Care Series</a>
+            <a href="#/products/led" class="prod-anchor-chip" data-i18n="products.led">LED Care</a>
+            <a href="#/products/photocare" class="prod-anchor-chip" data-i18n="products.photocare">PhotoCare</a>
+            <a href="#/products/sets" class="prod-anchor-chip" data-i18n="products.setsLink">View sets</a>
+          </div>
         </div>
       </section>
+
+      <!-- 3 Series Entry Cards: Care / LED Care / PhotoCare (Coming Soon) -->
       <section class="section subpage-body compact">
         <div class="container">
-          <div class="tile-grid">
-            <a href="#/products/set-a" class="tile-card">
-              <div class="tile-media">
-                <img src="assets/setA_water.jpg" alt="Set A" />
-                <img class="tile-vi-logo" src="assets/hart_logo_vi.png?v=2026121518" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
+          <div class="series-entry-grid">
+            <a href="#/products/core" class="series-card">
+              <div class="series-media">
+                <img src="assets/hero_4sku_water.jpg?v=2026121507" alt="Care Series" />
+                <img class="tile-vi-logo" src="assets/hart_logo_vi.png?v=2026122101" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
               </div>
-              <div class="tile-body">
-                <h3 class="tile-name" data-i18n="products.setAName"></h3>
-                <p class="tile-benefit" data-i18n="products.setABenefit"></p>
-              </div>
-            </a>
-            <a href="#/products/set-b" class="tile-card">
-              <div class="tile-media tile-media-setb">
-                <img src="assets/setB_water.jpg" alt="Set B" />
-                <img class="tile-vi-logo" src="assets/hart_logo_vi.png?v=2026121518" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
-              </div>
-              <div class="tile-body">
-                <h3 class="tile-name" data-i18n="products.setBName"></h3>
-                <p class="tile-benefit" data-i18n="products.setBBenefit"></p>
+              <div class="series-body">
+                <h2 class="series-title" data-i18n="products.core">Care Series</h2>
+                <p class="series-sub" data-i18n="products.coreSub">Daily 4-SKU Foundation</p>
               </div>
             </a>
+
+            <a href="#/products/led" class="series-card">
+              <div class="series-media">
+                <img src="assets/led_entry.jpg?v=2026122101" alt="LED Care Series" />
+                <span class="series-badge">Professional Edition</span>
+              </div>
+              <div class="series-body">
+                <h2 class="series-title" data-i18n="products.led">LED Care</h2>
+                <p class="series-sub" data-i18n="products.ledSub">Professional Edition · Post-LED</p>
+              </div>
+            </a>
+
+            <a href="#/products/photocare" class="series-card">
+              <div class="series-media">
+                <img src="assets/photocare_entry.jpg?v=2026122101" alt="PhotoCare Coming Soon" />
+                <span class="series-badge coming-soon">Coming Soon</span>
+              </div>
+              <div class="series-body">
+                <h2 class="series-title" data-i18n="products.photocare">PhotoCare</h2>
+                <p class="series-sub">Coming Soon</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- SECTION 1: CARE SERIES (SKU 01-04) -->
+          <div class="prod-section-block" id="prodCore">
+            <div class="prod-section-head">
+              <h2 class="prod-section-title" data-i18n="products.core">Care Series</h2>
+              <p class="prod-section-sub" data-i18n="products.coreSub">Daily 4-SKU Foundation</p>
+            </div>
+            <div class="tile-grid">
+              <article class="tile-card product-card">
+                <a href="#/products/sku1" class="tile-media">
+                  <img src="assets/sku1.jpg" alt="SKU 01" />
+                  <img class="tile-vi-logo" src="assets/hart_logo_vi.png?v=2026122101" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
+                </a>
+                <div class="tile-body">
+                  <span class="sku-role-tag" data-i18n="skus.sku1.role"></span>
+                  <h3 class="tile-name"><a href="#/products/sku1" class="tile-name-link" data-i18n="skus.sku1.name"></a></h3>
+                  <p class="tile-benefit" data-i18n="skus.sku1.tagline"></p>
+                  <div class="tile-meta">
+                    <span class="tile-spec" data-i18n="skus.sku1.spec">1.5 mL × 28  |  42 mL</span>
+                    <span class="tile-price" data-price-sku="sku1">$128</span>
+                  </div>
+                  <div class="tile-actions">
+                    <a href="#/products/sku1" class="btn btn-outline btn-xs" data-i18n="products.details">View details</a>
+                    <button type="button" class="btn btn-primary btn-xs" data-add-bag="sku1" data-i18n="products.addBag">Add to Bag</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tile-card product-card">
+                <a href="#/products/sku2" class="tile-media">
+                  <img src="assets/sku2.jpg" alt="SKU 02" />
+                  <img class="tile-vi-logo" src="assets/hart_logo_vi.png?v=2026122101" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
+                </a>
+                <div class="tile-body">
+                  <span class="sku-role-tag" data-i18n="skus.sku2.role"></span>
+                  <h3 class="tile-name"><a href="#/products/sku2" class="tile-name-link" data-i18n="skus.sku2.name"></a></h3>
+                  <p class="tile-benefit" data-i18n="skus.sku2.tagline"></p>
+                  <div class="tile-meta">
+                    <span class="tile-spec" data-i18n="skus.sku2.spec">50 mL</span>
+                    <span class="tile-price" data-price-sku="sku2">$118</span>
+                  </div>
+                  <div class="tile-actions">
+                    <a href="#/products/sku2" class="btn btn-outline btn-xs" data-i18n="products.details">View details</a>
+                    <button type="button" class="btn btn-primary btn-xs" data-add-bag="sku2" data-i18n="products.addBag">Add to Bag</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tile-card product-card">
+                <a href="#/products/sku3" class="tile-media">
+                  <img src="assets/sku3.jpg" alt="SKU 03" />
+                  <img class="tile-vi-logo" src="assets/hart_logo_vi.png?v=2026122101" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
+                </a>
+                <div class="tile-body">
+                  <span class="sku-role-tag" data-i18n="skus.sku3.role"></span>
+                  <h3 class="tile-name"><a href="#/products/sku3" class="tile-name-link" data-i18n="skus.sku3.name"></a></h3>
+                  <p class="tile-benefit" data-i18n="skus.sku3.tagline"></p>
+                  <div class="tile-meta">
+                    <span class="tile-spec" data-i18n="skus.sku3.spec">5 mL</span>
+                    <span class="tile-price" data-price-sku="sku3">$98</span>
+                  </div>
+                  <div class="tile-actions">
+                    <a href="#/products/sku3" class="btn btn-outline btn-xs" data-i18n="products.details">View details</a>
+                    <button type="button" class="btn btn-primary btn-xs" data-add-bag="sku3" data-i18n="products.addBag">Add to Bag</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tile-card product-card">
+                <a href="#/products/sku4" class="tile-media">
+                  <img src="assets/sku4.jpg" alt="SKU 04" />
+                  <img class="tile-vi-logo" src="assets/hart_logo_vi.png?v=2026122101" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
+                </a>
+                <div class="tile-body">
+                  <span class="sku-role-tag" data-i18n="skus.sku4.role"></span>
+                  <h3 class="tile-name"><a href="#/products/sku4" class="tile-name-link" data-i18n="skus.sku4.name"></a></h3>
+                  <p class="tile-benefit" data-i18n="skus.sku4.tagline"></p>
+                  <div class="tile-meta">
+                    <span class="tile-spec" data-i18n="skus.sku4.spec">5 g × 14  |  70 g</span>
+                    <span class="tile-price" data-price-sku="sku4">$108</span>
+                  </div>
+                  <div class="tile-actions">
+                    <a href="#/products/sku4" class="btn btn-outline btn-xs" data-i18n="products.details">View details</a>
+                    <button type="button" class="btn btn-primary btn-xs" data-add-bag="sku4" data-i18n="products.addBag">Add to Bag</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- SECTION 2: CURATED SETS (Set A & Set B side-by-side) -->
+          <div class="prod-section-block" id="prodSets">
+            <div class="prod-section-head">
+              <h2 class="prod-section-title" data-i18n="products.sets">Two ways to pair your essentials</h2>
+            </div>
+            <div class="tile-grid">
+              <article class="tile-card" id="setACard">
+                <div class="tile-media">
+                  <img src="assets/setA_water.jpg" alt="Set A" />
+                  <img class="tile-vi-logo" src="assets/hart_logo_vi.png?v=2026122101" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
+                </div>
+                <div class="tile-body">
+                  <h3 class="tile-name" data-i18n="products.setA">Set A · Daily Hydration Duo</h3>
+                  <p class="tile-benefit" data-i18n="products.setADesc"></p>
+                  <div class="tile-actions">
+                    <a href="#/products/sku1" class="btn btn-outline btn-xs">SKU 01 · <span data-i18n="products.details">Details</span></a>
+                    <a href="#/products/sku2" class="btn btn-outline btn-xs">SKU 02 · <span data-i18n="products.details">Details</span></a>
+                    <button type="button" class="btn btn-outline btn-xs" data-inquire-sku="Set A" data-i18n="products.inquiry">Inquiry</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tile-card" id="setBCard">
+                <div class="tile-media tile-media-setb">
+                  <img src="assets/setB_water.jpg" alt="Set B" />
+                  <img class="tile-vi-logo" src="assets/hart_logo_vi.png?v=2026122101" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
+                </div>
+                <div class="tile-body">
+                  <h3 class="tile-name" data-i18n="products.setB">Set B · Eye &amp; Overnight Set</h3>
+                  <p class="tile-benefit" data-i18n="products.setBDesc"></p>
+                  <div class="tile-actions">
+                    <a href="#/products/sku3" class="btn btn-outline btn-xs">SKU 03 · <span data-i18n="products.details">Details</span></a>
+                    <a href="#/products/sku4" class="btn btn-outline btn-xs">SKU 04 · <span data-i18n="products.details">Details</span></a>
+                    <button type="button" class="btn btn-outline btn-xs" data-inquire-sku="Set B" data-i18n="products.inquiry">Inquiry</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- SECTION 3: LED CARE SERIES (SKU 05 + SKU 06) -->
+          <div class="prod-section-block" id="prodLed">
+            <div class="prod-section-head">
+              <span class="edition-pill" data-i18n="products.professionalEdition">Professional Edition · No Device Included</span>
+              <h2 class="prod-section-title" data-i18n="products.ledTitle">After the lights go off</h2>
+              <p class="prod-section-sub" data-i18n="products.ledIntro"></p>
+            </div>
+
+            <div class="tile-grid">
+              <article class="tile-card product-card">
+                <a href="#/products/sku5" class="tile-media tile-media-contain">
+                  <img src="assets/SKU05-LED.webp?v=2026122101" alt="LED Care 01" />
+                </a>
+                <div class="tile-body">
+                  <span class="sku-role-tag" data-i18n="skus.sku5.role"></span>
+                  <h3 class="tile-name"><a href="#/products/sku5" class="tile-name-link" data-i18n="skus.sku5.name"></a></h3>
+                  <p class="tile-benefit" data-i18n="skus.sku5.tagline"></p>
+                  <div class="tile-meta">
+                    <span class="tile-spec" data-i18n="skus.sku5.spec">1.5 mL × 28  |  42 mL</span>
+                    <span class="edition-mini">Professional Edition</span>
+                  </div>
+                  <div class="tile-actions">
+                    <a href="#/products/sku5" class="btn btn-primary btn-xs" data-i18n="products.details">View details</a>
+                    <button type="button" class="btn btn-outline btn-xs" data-inquire-sku="LED Care 01" data-i18n="products.inquiry">Product inquiry</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tile-card product-card">
+                <a href="#/products/sku6" class="tile-media tile-media-contain">
+                  <img src="assets/SKU06-LED.webp?v=2026122101" alt="LED Care 02 Neck Cream" />
+                </a>
+                <div class="tile-body">
+                  <span class="sku-role-tag" data-i18n="skus.sku6.role"></span>
+                  <h3 class="tile-name"><a href="#/products/sku6" class="tile-name-link" data-i18n="skus.sku6.name"></a></h3>
+                  <p class="tile-benefit" data-i18n="skus.sku6.tagline"></p>
+                  <div class="tile-meta">
+                    <span class="tile-spec" data-i18n="skus.sku6.spec">50 mL</span>
+                    <span class="edition-mini">Professional Edition</span>
+                  </div>
+                  <div class="tile-actions">
+                    <a href="#/products/sku6" class="btn btn-primary btn-xs" data-i18n="products.details">View details</a>
+                    <button type="button" class="btn btn-outline btn-xs" data-inquire-sku="LED Care 02 Neck Cream" data-i18n="products.inquiry">Product inquiry</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="led-faq-box glass-card">
+              <details class="led-faq-item" open>
+                <summary data-i18n="products.q1">Is a device included?</summary>
+                <p data-i18n="products.a1"></p>
+              </details>
+              <details class="led-faq-item">
+                <summary data-i18n="products.q2">Do I need both steps?</summary>
+                <p data-i18n="products.a2"></p>
+              </details>
+              <details class="led-faq-item">
+                <summary data-i18n="products.q3">Does 28 days mean 28 LED sessions?</summary>
+                <p data-i18n="products.a3"></p>
+              </details>
+            </div>
+          </div>
+
+          <!-- SECTION 4: PHOTOCARE (SKU 07 — MYSTERY VISUAL TEASER ONLY, COMING SOON) -->
+          <div class="prod-section-block" id="prodPhotocare">
+            <div class="prod-section-head">
+              <span class="edition-pill coming-soon-pill">Coming Soon</span>
+              <h2 class="prod-section-title" data-i18n="products.photocare">PhotoCare</h2>
+            </div>
+            <div class="photocare-teaser-grid">
+              <div class="photocare-teaser-card">
+                <img src="assets/photocare_entry.jpg?v=2026122101" alt="PhotoCare Coming Soon" />
+                <span class="series-badge coming-soon">Coming Soon</span>
+              </div>
+              <div class="photocare-teaser-card">
+                <img src="assets/SKU07-PhotoCare.webp?v=2026122101" alt="PhotoCare Coming Soon" />
+                <span class="series-badge coming-soon">Coming Soon</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
     </div>
 
-    <div class="page-view" data-view="setA">
+    <!-- =================================================================== -->
+    <!-- INDEPENDENT PRODUCT DETAIL SUB-PAGE (#/products/sku1 .. sku6)       -->
+    <!-- =================================================================== -->
+    <div class="page-view" data-view="skuDetail">
       <section class="subpage-hero compact">
         <div class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="#/" data-i18n="nav.home">Home</a><span>/</span>
-            <a href="#/products" data-i18n="nav.products">ARC™ Complete Care</a><span>/</span>
-            <span class="crumb-current">Set A</span>
+            <a href="#/products" data-i18n="products.title">ARCo+ Collagen Care</a><span>/</span>
+            <span class="crumb-current" id="detailCrumb"></span>
           </nav>
-          <h1 class="page-title" data-i18n="products.setAName"></h1>
-          <p class="tile-benefit page-benefit" data-i18n="products.setABenefit"></p>
+          <a href="#/products" class="detail-back-link" id="detailBackLink" data-i18n="products.backToProducts">← Back to Products</a>
         </div>
       </section>
+
       <section class="section subpage-body compact">
         <div class="container">
-          <div class="tile-grid">
-<article class="tile-card product-card" data-set="setA">
-  <div class="tile-media" data-open-sku="sku1">
-    <img src="assets/sku1.jpg" alt="sku1" />
-    <img class="tile-vi-logo" src="assets/hart_logo_vi.png?v=2026121518" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
-  </div>
-  <div class="tile-body">
-    <h3 class="tile-name" data-i18n="skus.sku1.name"></h3>
-    <p class="tile-benefit" data-i18n="skus.sku1.tagline"></p>
-    <div class="tile-meta">
-      <span class="tile-spec">1.5 mL × 28</span>
-      <span class="tile-price" data-price-sku="sku1">$128</span>
-    </div>
-    <div class="tile-actions">
-      <button type="button" class="btn btn-primary btn-xs" data-add-bag="sku1" data-i18n="products.addBag">Add to Bag</button>
-      <button type="button" class="btn btn-outline btn-xs" data-inquire-sku="SKU 1: 28-Day ARC™ Daily Dose" data-i18n="products.inquire">B2B</button>
-    </div>
-  </div>
-</article>
-<article class="tile-card product-card" data-set="setA">
-  <div class="tile-media" data-open-sku="sku2">
-    <img src="assets/sku2.jpg" alt="sku2" />
-    <img class="tile-vi-logo" src="assets/hart_logo_vi.png?v=2026121518" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
-  </div>
-  <div class="tile-body">
-    <h3 class="tile-name" data-i18n="skus.sku2.name"></h3>
-    <p class="tile-benefit" data-i18n="skus.sku2.tagline"></p>
-    <div class="tile-meta">
-      <span class="tile-spec">50 mL</span>
-      <span class="tile-price" data-price-sku="sku2">$118</span>
-    </div>
-    <div class="tile-actions">
-      <button type="button" class="btn btn-primary btn-xs" data-add-bag="sku2" data-i18n="products.addBag">Add to Bag</button>
-      <button type="button" class="btn btn-outline btn-xs" data-inquire-sku="SKU 2: ARC™ Regenerative Barrier Cream" data-i18n="products.inquire">B2B</button>
-    </div>
-  </div>
-</article>
+          <div class="sku-detail-grid">
+            <div class="sku-detail-media">
+              <div class="sku-detail-main-frame">
+                <img id="detailMainImg" src="" alt="" />
+                <img class="tile-vi-logo" id="detailViLogo" src="assets/hart_logo_vi.png?v=2026122101" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
+              </div>
+              <div class="sku-detail-thumbs" id="detailThumbs"></div>
+            </div>
 
-          </div>
-        </div>
-      </section>
-    </div>
+            <div class="sku-detail-info">
+              <div class="detail-badges-row" id="detailBadges"></div>
+              <h1 class="detail-title" id="detailTitle"></h1>
+              <p class="detail-tagline" id="detailTagline"></p>
+              <div class="detail-meta-bar">
+                <span class="detail-spec" id="detailSpec"></span>
+                <span class="detail-price" id="detailPrice"></span>
+              </div>
+              <p class="detail-desc" id="detailDesc"></p>
 
+              <div class="detail-spec-cards">
+                <div class="detail-spec-card">
+                  <strong data-i18n="products.usageLabel">How to Use</strong>
+                  <p id="detailHowTo"></p>
+                </div>
+                <div class="detail-spec-card">
+                  <strong data-i18n="products.packagingLabel">Packaging</strong>
+                  <p id="detailPackaging"></p>
+                </div>
+                <div class="detail-spec-card detail-compare-card" id="detailCompareCard">
+                  <strong data-i18n="products.editionNoteLabel">Edition &amp; Compatibility Note</strong>
+                  <p id="detailCompare"></p>
+                </div>
+              </div>
 
-    <div class="page-view" data-view="setB">
-      <section class="subpage-hero compact">
-        <div class="container">
-          <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="#/" data-i18n="nav.home">Home</a><span>/</span>
-            <a href="#/products" data-i18n="nav.products">ARC™ Complete Care</a><span>/</span>
-            <span class="crumb-current">Set B</span>
-          </nav>
-          <h1 class="page-title" data-i18n="products.setBName"></h1>
-          <p class="tile-benefit page-benefit" data-i18n="products.setBBenefit"></p>
-        </div>
-      </section>
-      <section class="section subpage-body compact">
-        <div class="container">
-          <div class="tile-grid">
-<article class="tile-card product-card" data-set="setB">
-  <div class="tile-media" data-open-sku="sku3">
-    <img src="assets/sku3.jpg" alt="sku3" />
-    <img class="tile-vi-logo" src="assets/hart_logo_vi.png?v=2026121518" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
-  </div>
-  <div class="tile-body">
-    <h3 class="tile-name" data-i18n="skus.sku3.name"></h3>
-    <p class="tile-benefit" data-i18n="skus.sku3.tagline"></p>
-    <div class="tile-meta">
-      <span class="tile-spec">5 mL</span>
-      <span class="tile-price" data-price-sku="sku3">$98</span>
-    </div>
-    <div class="tile-actions">
-      <button type="button" class="btn btn-primary btn-xs" data-add-bag="sku3" data-i18n="products.addBag">Add to Bag</button>
-      <button type="button" class="btn btn-outline btn-xs" data-inquire-sku="SKU 3: ARC™ Eye Concentrate" data-i18n="products.inquire">B2B</button>
-    </div>
-  </div>
-</article>
-<article class="tile-card product-card" data-set="setB">
-  <div class="tile-media" data-open-sku="sku4">
-    <img src="assets/sku4.jpg" alt="sku4" />
-    <img class="tile-vi-logo" src="assets/hart_logo_vi.png?v=2026121518" alt="HARVARD APPARATUS REGENERATIVE TECHNOLOGY" />
-  </div>
-  <div class="tile-body">
-    <h3 class="tile-name" data-i18n="skus.sku4.name"></h3>
-    <p class="tile-benefit" data-i18n="skus.sku4.tagline"></p>
-    <div class="tile-meta">
-      <span class="tile-spec">5 g × 14</span>
-      <span class="tile-price" data-price-sku="sku4">$108</span>
-    </div>
-    <div class="tile-actions">
-      <button type="button" class="btn btn-primary btn-xs" data-add-bag="sku4" data-i18n="products.addBag">Add to Bag</button>
-      <button type="button" class="btn btn-outline btn-xs" data-inquire-sku="SKU 4: ARC™ Overnight Mask" data-i18n="products.inquire">B2B</button>
-    </div>
-  </div>
-</article>
-
+              <div class="detail-actions">
+                <button type="button" class="btn btn-primary" id="detailAddBagBtn" data-i18n="products.addBag">Add to Bag</button>
+                <button type="button" class="btn btn-outline" id="detailInquireBtn" data-i18n="products.inquiry">Product inquiry</button>
+                <a href="#/cooperation" class="btn btn-outline" id="detailPartnerBtn" data-i18n="products.partner">Partner with us</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -754,9 +933,9 @@
     </aside>
   </div>
 
-  <script src="commerce-architecture.js?v=2026121518"></script>
-  <script src="i18n.js?v=2026121518"></script>
-  <script src="water-motion.js?v=2026121518"></script>
-  <script src="app.js?v=2026121518"></script>
+  <script src="commerce-architecture.js?v=2026122101"></script>
+  <script src="i18n.js?v=2026122101"></script>
+  <script src="water-motion.js?v=2026122101"></script>
+  <script src="app.js?v=2026122101"></script>
 </body>
 </html>
