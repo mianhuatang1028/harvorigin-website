@@ -3112,7 +3112,7 @@ body {
 }
 
 .nav-hart-vi {
-  height: 28px;
+  height: 33px;
   width: auto;
   display: block;
   mix-blend-mode: multiply;
@@ -3121,8 +3121,45 @@ body {
 
 @media (max-width: 640px) {
   .nav-hart-vi {
-    height: 22px;
+    height: 24px;
   }
+}
+
+.crumb-vi-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.crumb-hart-vi {
+  height: 26px;
+  width: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.prod-title-vi-wrap {
+  margin: 6px 0 4px;
+}
+
+.prod-page-hart-vi {
+  height: clamp(28px, 3.2vw, 38px);
+  width: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.photocare-teaser-card .tile-vi-logo {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  width: clamp(84px, 22%, 124px) !important;
+  height: auto !important;
+  object-fit: contain !important;
+  z-index: 2;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  padding: 0 !important;
+  background: transparent !important;
 }
 
 .prod-intro-text {
@@ -3313,9 +3350,10 @@ body {
   background: #f5f9fc;
 }
 
-.tile-media-contain img {
-  object-fit: contain !important;
-  padding: 12px;
+.tile-media-contain img:not(.tile-vi-logo) {
+  object-fit: cover !important;
+  object-position: center center;
+  padding: 0;
 }
 
 .edition-mini {
@@ -3392,10 +3430,10 @@ body {
   display: block;
 }
 
-.photocare-teaser-card:last-child img {
-  object-fit: contain;
-  background: #f6fafd;
-  padding: 16px;
+.photocare-teaser-card:last-child img:not(.tile-vi-logo) {
+  object-fit: cover;
+  object-position: center center;
+  padding: 0;
 }
 
 .tile-actions {

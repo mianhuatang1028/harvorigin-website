@@ -15,7 +15,7 @@
         "assets/led_sku5_texture.jpg?v=2026122101",
         "assets/led_routine.jpg?v=2026122101"
       ],
-      showVi: false,
+      showVi: true,
       purchasable: false
     },
     sku6: {
@@ -29,7 +29,7 @@
         "assets/led_sku6_apply.jpg?v=2026122101",
         "assets/led_routine.jpg?v=2026122101"
       ],
-      showVi: false,
+      showVi: true,
       purchasable: false
     }
   };
