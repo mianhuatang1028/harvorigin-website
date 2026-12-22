@@ -80,6 +80,20 @@
   resize();
   window.addEventListener("resize", resize);
 
+  // Expose click-triggered burst ripples for interactive Hero product rise
+  window.spawnHeroWaterRipple = function (nx, ny) {
+    for (let k = 0; k < 3; k++) {
+      ripples.push({
+        x: nx,
+        y: ny,
+        radius: 6 + k * 14,
+        maxRadius: 155 + k * 35,
+        speed: 1.25 - k * 0.12,
+        ephemeral: true
+      });
+    }
+  };
+
   // Interactive ripples when pointer moves over water
   let lastSpawn = 0;
   heroCanvas.parentElement.addEventListener("mousemove", (e) => {

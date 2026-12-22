@@ -371,7 +371,7 @@
     const inquireBtn = document.getElementById("detailInquireBtn");
 
     if (crumbEl) crumbEl.textContent = sku.name;
-    if (backEl) backEl.setAttribute("href", meta.series === "led" ? "#/products/led" : "#/products/core");
+    if (backEl) backEl.setAttribute("href", meta.series === "led" ? "#/products/led-care" : "#/products/daily-care");
     if (mainImg) {
       mainImg.src = meta.img;
       mainImg.alt = sku.name;
@@ -451,12 +451,16 @@
     "": { view: "home" },
     "/": { view: "home" },
     "/products": { view: "products" },
-    "/products/core": { view: "products", scrollTo: "prodCore" },
-    "/products/led": { view: "products", scrollTo: "prodLed" },
-    "/products/photocare": { view: "products", scrollTo: "prodPhotocare" },
-    "/products/sets": { view: "products", scrollTo: "prodSets" },
-    "/products/set-a": { view: "products", scrollTo: "setACard" },
-    "/products/set-b": { view: "products", scrollTo: "setBCard" },
+    "/products/complete-care": { view: "seriesAll" },
+    "/products/daily-care": { view: "seriesDaily" },
+    "/products/core": { view: "seriesDaily" },
+    "/products/led-care": { view: "seriesLed" },
+    "/products/led": { view: "seriesLed" },
+    "/products/photo-care": { view: "seriesPhoto" },
+    "/products/photocare": { view: "seriesPhoto" },
+    "/products/sets": { view: "products", scrollTo: "familyCarouselSection" },
+    "/products/set-a": { view: "products", scrollTo: "familyCarouselSection" },
+    "/products/set-b": { view: "products", scrollTo: "familyCarouselSection" },
     "/products/sku1": { view: "skuDetail", skuId: "sku1" },
     "/products/sku2": { view: "skuDetail", skuId: "sku2" },
     "/products/sku3": { view: "skuDetail", skuId: "sku3" },
@@ -488,7 +492,7 @@
       view.classList.toggle("active", view.getAttribute("data-view") === viewName);
     });
 
-    const navTarget = viewName === "skuDetail" ? "products" : viewName;
+    const navTarget = ["skuDetail", "seriesAll", "seriesDaily", "seriesLed", "seriesPhoto"].includes(viewName) ? "products" : viewName;
     document.querySelectorAll("[data-nav]").forEach((a) => {
       a.classList.toggle("active-route", a.getAttribute("data-nav") === navTarget);
     });
@@ -595,6 +599,147 @@
       }
     });
   });
+
+  // Interactive Hero Product Click-to-Rise out of Water Ripples
+  (function initHeroProductRise() {
+    const heroStage = document.getElementById("heroStage");
+    const hotspots = document.querySelectorAll("[data-hero-sku]");
+    const overlay = document.getElementById("heroRiseOverlay");
+    const riseImg = document.getElementById("heroRiseImg");
+    const riseName = document.getElementById("heroRiseName");
+    const riseLink = document.getElementById("heroRiseLink");
+    const closeBtn = document.getElementById("heroRiseClose");
+    if (!heroStage || !overlay || hotspots.length === 0) return;
+
+    let currentHeroSku = null;
+
+    function openHeroProduct(skuId, ev) {
+      const meta = SKU_META[skuId];
+      const dict = window.HARVORIGIN_I18N[currentLang];
+      const sku = dict && dict.skus && dict.skus[skuId];
+      if (!meta || !sku) return;
+
+      // Trigger ripple burst on Hero water canvas at click position
+      if (typeof window.spawnHeroWaterRipple === "function" && ev) {
+        const rect = heroStage.getBoundingClientRect();
+        const nx = (ev.clientX - rect.left) / Math.max(1, rect.width);
+        const ny = (ev.clientY - rect.top) / Math.max(1, rect.height);
+        window.spawnHeroWaterRipple(nx, ny);
+      }
+
+      if (currentHeroSku === skuId && overlay.classList.contains("open")) {
+        closeHeroProduct();
+        return;
+      }
+
+      currentHeroSku = skuId;
+      if (riseImg) {
+        riseImg.src = meta.img;
+        riseImg.alt = sku.name;
+      }
+      if (riseName) riseName.innerHTML = formatArcoHtml(sku.name);
+      if (riseLink) riseLink.setAttribute("href", `#/products/${skuId}`);
+
+      heroStage.classList.add("product-risen");
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+    }
+
+    function closeHeroProduct() {
+      currentHeroSku = null;
+      heroStage.classList.remove("product-risen");
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+
+    hotspots.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openHeroProduct(btn.getAttribute("data-hero-sku"), e);
+      });
+    });
+
+    closeBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeHeroProduct();
+    });
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeHeroProduct();
+    });
+  })();
+
+  // Family Hero Carousel Controller (Desktop: 3 visible matching 3-series width; Mobile: 1 visible)
+  (function initFamilyCarousel() {
+    const track = document.getElementById("familyCarouselTrack");
+    const dotsWrap = document.getElementById("familyCarouselDots");
+    const prevBtn = document.getElementById("carouselPrev");
+    const nextBtn = document.getElementById("carouselNext");
+    if (!track || !dotsWrap) return;
+
+    const slides = Array.from(track.querySelectorAll(".family-slide"));
+    const dots = Array.from(dotsWrap.querySelectorAll(".carousel-dot"));
+    let idx = 0;
+    let autoTimer = null;
+    let touchStartX = 0;
+
+    function getVisibleCount() {
+      return window.innerWidth > 640 ? 3 : 1;
+    }
+
+    function getMaxIndex() {
+      return Math.max(0, slides.length - getVisibleCount());
+    }
+
+    function goTo(newIdx) {
+      const maxIdx = getMaxIndex();
+      if (newIdx > maxIdx) idx = 0;
+      else if (newIdx < 0) idx = maxIdx;
+      else idx = newIdx;
+
+      const slideEl = slides[0];
+      const gap = window.innerWidth > 640 ? 20 : 0;
+      const stepPx = slideEl ? slideEl.getBoundingClientRect().width + gap : 0;
+      track.style.transform = `translateX(-${idx * stepPx}px)`;
+      dots.forEach((d, i) => {
+        d.style.display = i <= maxIdx ? "inline-block" : "none";
+        d.classList.toggle("active", i === idx);
+      });
+    }
+
+    function startAuto() {
+      stopAuto();
+      autoTimer = setInterval(() => goTo(idx + 1), 4500);
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    prevBtn?.addEventListener("click", () => { goTo(idx - 1); startAuto(); });
+    nextBtn?.addEventListener("click", () => { goTo(idx + 1); startAuto(); });
+    dots.forEach((d, i) => d.addEventListener("click", () => { goTo(i); startAuto(); }));
+
+    track.addEventListener("touchstart", (e) => {
+      stopAuto();
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    track.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) goTo(dx < 0 ? idx + 1 : idx - 1);
+      startAuto();
+    }, { passive: true });
+
+    track.parentElement?.addEventListener("mouseenter", stopAuto);
+    track.parentElement?.addEventListener("mouseleave", startAuto);
+    window.addEventListener("resize", () => goTo(idx));
+
+    goTo(0);
+    startAuto();
+  })();
 
   // Initialize
   applyRegion(currentRegion);
