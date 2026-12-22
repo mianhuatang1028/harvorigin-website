@@ -3879,15 +3879,56 @@ body {
 
 .hero-rise-card {
   position: relative;
-  width: min(360px, 84%);
+  width: min(290px, 42%);
   background: rgba(255, 255, 255, 0.96);
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 24px 60px rgba(14, 48, 78, 0.24), 0 0 36px rgba(180, 228, 255, 0.45);
-  transform: translateY(32px) scale(0.92);
+  box-shadow: 0 20px 48px rgba(14, 48, 78, 0.22), 0 0 32px rgba(180, 228, 255, 0.42);
+  transform: translateY(24px) scale(0.92);
   filter: blur(5px);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+@media (max-width: 640px) {
+  .hero-rise-card {
+    display: flex;
+    align-items: center;
+    width: min(286px, 84%);
+    border-radius: 12px;
+  }
+  .hero-rise-media {
+    width: 96px;
+    flex-shrink: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .hero-rise-info {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 30px 10px 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .hero-rise-info h3 {
+    font-size: 12px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hero-rise-link {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+  .hero-rise-close {
+    top: 6px;
+    right: 6px;
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+  }
 }
 
 .hero-rise-overlay.open .hero-rise-card {
