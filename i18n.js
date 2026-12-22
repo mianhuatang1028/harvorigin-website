@@ -1100,7 +1100,7 @@ window.HARVORIGIN_I18N = {
         completeFamily: "Complete Collagen 全家桶",
         familyTitle: "系列和全景",
         coreSub: "4 款核心单品",
-        led: "LED Care · 照后护理",
+        led: "LED红光护理",
         ledSub: "2 款专业照后单品",
         photocare: "PhotoCare 晒后系列",
         photocareSub: "晒后胶原精华 · 共创筹备",
@@ -1112,7 +1112,7 @@ window.HARVORIGIN_I18N = {
         setADesc: "从一支日抛精华开始，再用屏障修护霜保湿。",
         setB: "套组二 · 眼周与夜间护理套组",
         setBDesc: "眼周精华用于局部护理，夜间面膜作为独立的晚间保湿步骤。",
-        ledName: "ARCo+ LED 照后护理",
+        ledName: "ARCo+ LED红光护理",
         ledTitle: "关灯之后，回到日常护肤",
         ledIntro: "按设备说明结束照光并取下设备。01 日抛精华用于面部补水，02 颈霜用于颈部保湿。两款可按需单用或搭配。",
         photoName: "ARCo+ PhotoCare",
@@ -1177,8 +1177,8 @@ window.HARVORIGIN_I18N = {
           compareNote: "14 颗独立封装的晚间集中保湿步骤，卫生便携。"
         },
         sku5: {
-          name: "LED 照后护理 · 28天胶原日抛精华",
-          role: "LED Care 01 · 面部补水",
+          name: "LED红光照中和照后胶原次抛精华",
+          role: "LED红光护理 01 · 面部补水",
           tagline: "摘下面罩，开启一支日抛。",
           desc: "与基础款日抛精华相同，每支 1.5 mL。银盒与瓶标上的 01 帮你识别照后日常补水这一步。",
           howTo: "取下设备后，在清洁的肌肤上涂开一支精华，按需叠加面霜。不照光的日子也可照常使用。",
@@ -1187,8 +1187,8 @@ window.HARVORIGIN_I18N = {
           compareNote: "专业场景版 · 步骤 01。继承基础款日抛（SKU 01）同款 1.5 mL 精华，仅含护肤品、不含 LED 美容仪。"
         },
         sku6: {
-          name: "LED 照后护理 · 颈霜",
-          role: "LED Care 02 · 颈部保湿",
+          name: "LED红光护理 · 颈霜",
+          role: "LED红光护理 02 · 颈部保湿",
           tagline: "照光结束，别忘了给颈部保湿。",
           desc: "为颈部单独留一步护理。银盒与罐身都印有红色 02，取下外盒后也能与日常面霜清晰区分。",
           howTo: "结束照光并取下设备后，取少量颈霜，轻柔涂匀于颈部。仅供外用。",
