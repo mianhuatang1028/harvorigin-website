@@ -4213,3 +4213,11 @@ body {
   display: block;
   mix-blend-mode: multiply;
 }
+
+.family-carousel-head .prod-section-title {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--ink-muted) !important;
+  letter-spacing: 0.06em;
+  margin: 0 !important;
+}
