@@ -1060,7 +1060,7 @@ window.HARVORIGIN_I18N = {
           compareNote: "Single-use sealed evening care portions for hygienic overnight hydration."
         },
         sku5: {
-          name: "ARCo+ LED Care 28-Day Collagen Daily Dose",
+          name: "Red LED During & Post-Care Collagen Daily Dose",
           role: "LED Care 01 · Facial Essence",
           tagline: "Your daily essence, after your LED session.",
           desc: "The same 1.5 mL dose as our original Daily Dose, in a carton marked 01. Choose it when you want a measured hydration step after light care.",
@@ -1294,7 +1294,7 @@ window.HARVORIGIN_I18N = {
           compareNote: "衛生的な1回使い切りタイプの夜間保湿マスクです。"
         },
         sku5: {
-          name: "LEDケア 28日間 使い切りコラーゲン美容液",
+          name: "赤色LED 照射中＆照射後 コラーゲン 使い切り美容液",
           role: "LED Care 01 · 顔用美容液",
           tagline: "機器を外したあと、1本の美容液を。",
           desc: "通常版と同じ1本1.5 mLの美容液。シルバーの箱の01が目印です。",
