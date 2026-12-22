@@ -600,6 +600,59 @@
     });
   });
 
+  // 2-Slide Hero Crossfade Carousel (Slide 0: LED Care | Slide 1: 4-SKU Complete Collagen)
+  (function initHeroCarousel() {
+    const heroStage = document.getElementById("heroStage");
+    if (!heroStage) return;
+    const slides = Array.from(heroStage.querySelectorAll("[data-hero-slide]"));
+    const subs = Array.from(heroStage.querySelectorAll("[data-hero-sub]"));
+    const dots = Array.from(heroStage.querySelectorAll("[data-hero-dot]"));
+    const prevBtn = document.getElementById("heroPrevBtn");
+    const nextBtn = document.getElementById("heroNextBtn");
+    if (slides.length < 2) return;
+
+    let idx = 0;
+    let timer = null;
+    let touchStartX = 0;
+
+    function go(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      subs.forEach((s, i) => s.classList.toggle("active", i === idx));
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+
+    function start() {
+      stop();
+      timer = setInterval(() => {
+        if (!heroStage.classList.contains("product-risen")) go(idx + 1);
+      }, 5500);
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    prevBtn?.addEventListener("click", (e) => { e.stopPropagation(); go(idx - 1); start(); });
+    nextBtn?.addEventListener("click", (e) => { e.stopPropagation(); go(idx + 1); start(); });
+    dots.forEach((d, i) => d.addEventListener("click", (e) => { e.stopPropagation(); go(i); start(); }));
+
+    heroStage.addEventListener("mouseenter", stop);
+    heroStage.addEventListener("mouseleave", start);
+    heroStage.addEventListener("touchstart", (e) => {
+      stop();
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    heroStage.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) go(dx < 0 ? idx + 1 : idx - 1);
+      start();
+    }, { passive: true });
+
+    go(0);
+    start();
+  })();
+
   // Interactive Hero Product Click-to-Rise out of Water Ripples
   (function initHeroProductRise() {
     const heroStage = document.getElementById("heroStage");
